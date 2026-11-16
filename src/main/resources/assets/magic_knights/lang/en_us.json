@@ -1,0 +1,11 @@
+{
+  "itemGroup.magic_knights": "Magic Knights",
+  "item.magic_knights.arcane_shard": "Arcane Shard",
+  "item.magic_knights.pyroknight_helmet": "Pyroknight Helm",
+  "item.magic_knights.pyroknight_chestplate": "Pyroknight Cuirass",
+  "item.magic_knights.pyroknight_leggings": "Pyroknight Greaves",
+  "item.magic_knights.pyroknight_boots": "Pyroknight Sabatons",
+  "item.magic_knights.pyroknight.set_bonus.active": "Set Bonus: Cinder Step",
+  "item.magic_knights.pyroknight.set_bonus.inactive": "Set Bonus: Cinder Step (wearing all four pieces)",
+  "item.magic_knights.pyroknight.last_ember": "Last Ember"
+}

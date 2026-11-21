@@ -12,15 +12,10 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 /**
  * Client entry point. This class is not loaded on a dedicated server, so client-only references
  * here are safe.
- *
- * <p>The GeckoLib armor renderers are supplied by each armor item's {@code createGeoRenderer}
- * implementation and picked up by GeckoLib's armor layer; no extra renderer registration is
- * required.
  */
 @Mod(value = MagicKnights.MODID, dist = Dist.CLIENT)
 public class MagicKnightsClient {
     public MagicKnightsClient(ModContainer container) {
-        // Allows NeoForge to create a config screen for this mod's configs.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 

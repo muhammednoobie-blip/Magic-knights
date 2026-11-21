@@ -1,7 +1,6 @@
-# This is an example neoforge.mods.toml file. It contains the data relating to the loading mods.
-# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
+# This file is the neoforge.mods.toml file for the Magic Knights mod.
+# It contains the data relating to the loading of the mod.
 # The overall format is standard TOML format, v0.5.0.
-# Note that there are a couple of TOML lists in this file.
 # Find more information on toml format here:  https://github.com/toml-lang/toml
 
 # The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
@@ -15,7 +14,7 @@ loaderVersion="${loader_version_range}" #mandatory
 license="${mod_license}"
 
 # A URL to refer people to when problems occur with this mod
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
+#issueTrackerURL="https://github.com/dragonked2/magicknights/issues" #optional
 
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory
@@ -30,23 +29,29 @@ version="${mod_version}" #mandatory
 displayName="${mod_name}" #mandatory
 
 # A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
-#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
+#updateJSONURL="https://raw.githubusercontent.com/dragonked2/magicknights/main/update.json" #optional
 
 # A URL for the "homepage" for this mod, displayed in the mod UI
-#displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
+#displayURL="https://github.com/dragonked2/magicknights" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+#logoFile="magic_knights.png" #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+#credits="Muham" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="Muham"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
 Magic Knights - An addon for Iron's Spells 'n Spellbooks that adds knightly magic and equipment.
+
+The Pyroknight set is a smithing-table upgrade to the pyromancer armor: same defense
+profile, but higher enchantability, toughness, and knockback resistance. Each piece
+carries its own role, the cuirass can be imbued with a spell, and wearing the full set
+grants Cinder Step — fire immunity, a burning dash, and a fire-laying trail credited
+to the wearer.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -64,7 +69,6 @@ Magic Knights - An addon for Iron's Spells 'n Spellbooks that adds knightly magi
     modId="neoforge" #mandatory
     # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
     # 'required' requires the mod to exist, 'optional' does not
-    # 'incompatible' will prevent the game from loading when the mod exists, and 'discouraged' will show a warning
     type="required" #mandatory
     # Optional field describing why the dependency is required or why it is incompatible
     # reason="..."
@@ -95,7 +99,7 @@ Magic Knights - An addon for Iron's Spells 'n Spellbooks that adds knightly magi
     side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
-# that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
-# stop your mod loading on the server for example.
+# that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring them won't
+# stop the mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"

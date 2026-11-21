@@ -5,7 +5,14 @@
   "item.magic_knights.pyroknight_chestplate": "Pyroknight Cuirass",
   "item.magic_knights.pyroknight_leggings": "Pyroknight Greaves",
   "item.magic_knights.pyroknight_boots": "Pyroknight Sabatons",
-  "item.magic_knights.pyroknight.set_bonus.active": "Set Bonus: Cinder Step",
-  "item.magic_knights.pyroknight.set_bonus.inactive": "Set Bonus: Cinder Step (wearing all four pieces)",
-  "item.magic_knights.pyroknight.last_ember": "Last Ember"
+  "item.magic_knights.wintersolstice_helmet": "Winter Solstice Helm",
+  "item.magic_knights.wintersolstice_chestplate": "Winter Solstice Cuirass",
+  "item.magic_knights.wintersolstice_leggings": "Winter Solstice Greaves",
+  "item.magic_knights.wintersolstice_boots": "Winter Solstice Sabatons",
+  "item.magic_knights.pyroknight.last_ember": "Last Ember",
+  "ability.magic_knights.pyroknight.true_invisibility": "Concealment",
+  "ability.magic_knights.wintersolstice.ice_spikes": "Ice spikes",
+  "key.categories.magic_knights": "Magic Knights",
+  "key.magic_knights.armor_ability": "Armor Ability"
+
 }

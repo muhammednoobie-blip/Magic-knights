@@ -16,14 +16,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-/**
- * Wires NeoForge's data-generation pass to {@link MagicKnightsRecipeProvider}.
- *
- * <p>Registered as an {@link EventBusSubscriber} on the mod's event bus so the recipe provider
- * runs during {@code gradle runData} (and during IDE data-gen), producing the
- * {@code data/magic_knights/recipes/...} JSON files that describe the pyromancer -> pyroknight
- * upgrade.
- */
+/** Wires NeoForge's data-generation pass to {@link MagicKnightsRecipeProvider}. */
 @EventBusSubscriber(modid = MagicKnights.MODID)
 public class MagicKnightsDataGenerators {
 
@@ -35,7 +28,6 @@ public class MagicKnightsDataGenerators {
 
         generator.addProvider(event.includeServer(), new MagicKnightsRecipeProvider(output, lookupProvider));
 
-        //pack.mcmeta
         generator.addProvider(true, new PackMetadataGenerator(output).add(PackMetadataSection.TYPE,
                 new PackMetadataSection(Component.literal("Resources for Magic Knights"),
                         DetectedVersion.BUILT_IN.getPackVersion(PackType.CLIENT_RESOURCES),

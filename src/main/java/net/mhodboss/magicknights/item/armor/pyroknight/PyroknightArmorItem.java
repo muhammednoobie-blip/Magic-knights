@@ -11,6 +11,7 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class PyroknightArmorItem extends io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem {
 
+    // Hardcoded defaults for armor attributes (applied at registration time)
     private static final double HELM_MANA = 100.0;
     private static final double HELM_MANA_REGEN = 0.10;
     private static final double HELM_SPELL_POWER = 0.05;

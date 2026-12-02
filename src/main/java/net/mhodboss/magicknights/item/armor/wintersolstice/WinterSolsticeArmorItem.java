@@ -11,6 +11,7 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class WinterSolsticeArmorItem extends io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem {
 
+    // Hardcoded defaults for armor attributes (applied at registration time)
     private static final double HELM_ICE_SPELL_POWER = 0.15;
     private static final double HELM_MAX_MANA = 100.0;
 

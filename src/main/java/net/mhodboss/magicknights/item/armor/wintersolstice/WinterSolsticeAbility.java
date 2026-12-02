@@ -6,6 +6,7 @@ import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.spells.NoneSpell;
 import net.mhodboss.magicknights.ability.armor.ArmorAbility;
+import net.mhodboss.magicknights.config.Config;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -19,8 +20,6 @@ public class WinterSolsticeAbility implements ArmorAbility {
 
     public static final String ID = "wintersolstice_ice_spikes";
 
-    private static final int COOLDOWN_TICKS = 20 * 20;
-
     @Override
     public void activate(Player player, Level level) {
 
@@ -32,6 +31,8 @@ public class WinterSolsticeAbility implements ArmorAbility {
             return;
         }
 
+        int spellLevel = Config.COMMON.winterSolstice.iceSpikesSpellLevel.get();
+
         MagicData magicData = MagicData.getPlayerMagicData(serverPlayer);
 
         var spell = SpellRegistry.getSpell(
@@ -39,8 +40,6 @@ public class WinterSolsticeAbility implements ArmorAbility {
         );
 
         if (spell != null && !(spell instanceof NoneSpell)) {
-
-            int spellLevel = 1;
 
             spell.attemptInitiateCast(
                     ItemStack.EMPTY,
@@ -77,7 +76,7 @@ public class WinterSolsticeAbility implements ArmorAbility {
 
     @Override
     public int getCooldownTicks() {
-        return COOLDOWN_TICKS;
+        return Config.COMMON.winterSolstice.iceSpikesCooldownTicks.get();
     }
 
     @Override

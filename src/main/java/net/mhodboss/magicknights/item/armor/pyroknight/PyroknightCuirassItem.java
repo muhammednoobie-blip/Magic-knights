@@ -1,8 +1,8 @@
 package net.mhodboss.magicknights.item.armor.pyroknight;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
+import net.mhodboss.magicknights.config.Config;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,6 +16,8 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
  * Pyroknight cuirass — an imbuable chestplate with bulwark bonuses.
  */
 public class PyroknightCuirassItem extends ImbuableChestplateArmorItem {
+
+    // Hardcoded defaults for cuirass attributes (applied at registration time)
     private static final double BONUS_ARMOR = 2.0;
     private static final double BONUS_MAX_HEALTH = 4.0;
     private static final double BONUS_KNOCKBACK_RESIST = 0.10;

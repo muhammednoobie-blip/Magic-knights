@@ -4,6 +4,7 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import net.mhodboss.magicknights.MagicKnights;
 import net.mhodboss.magicknights.ability.armor.ArmorAbility;
+import net.mhodboss.magicknights.config.Config;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -17,10 +18,6 @@ public class PyroknightAbility implements ArmorAbility {
 
     public static final String ID = "pyroknight_true_invisibility";
 
-    private static final int DURATION_TICKS = 20 * 15;
-    private static final int COOLDOWN_TICKS = 20 * 60;
-    private static final float MANA_COST = 20.0f;
-
     @Override
     public void activate(Player player, Level level) {
 
@@ -33,9 +30,13 @@ public class PyroknightAbility implements ArmorAbility {
         }
         MagicKnights.LOGGER.info("PYROKNIGHT ABILITY ACTIVATED");
 
+        int durationTicks = Config.COMMON.pyroknight.trueInvisibilityDurationTicks.get();
+        int cooldownTicks = Config.COMMON.pyroknight.trueInvisibilityCooldownTicks.get();
+        float manaCost = Config.COMMON.pyroknight.trueInvisibilityManaCost.get().floatValue();
+
         player.addEffect(new MobEffectInstance(
                 MobEffectRegistry.TRUE_INVISIBILITY,
-                DURATION_TICKS,
+                durationTicks,
                 1,
                 false,
                 false,
@@ -47,12 +48,13 @@ public class PyroknightAbility implements ArmorAbility {
         magicData.setMana(
                 Math.max(
                         0f,
-                        magicData.getMana() - MANA_COST
+                        magicData.getMana() - manaCost
                 )
         );
 
         ServerLevel serverLevel = (ServerLevel) level;
 
+        // Particle counts could also be configurable, but keep simple for now
         serverLevel.sendParticles(
                 ParticleTypes.FLAME,
                 player.getX(),
@@ -87,7 +89,7 @@ public class PyroknightAbility implements ArmorAbility {
 
     @Override
     public int getCooldownTicks() {
-        return COOLDOWN_TICKS;
+        return Config.COMMON.pyroknight.trueInvisibilityCooldownTicks.get();
     }
 
     @Override

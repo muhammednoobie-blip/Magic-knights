@@ -1,10 +1,11 @@
 package net.mhodboss.magicknights.item.armor.pyroknight;
 
 import net.mhodboss.magicknights.MagicKnights;
+import net.mhodboss.magicknights.config.Config;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
-    import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.ChatFormatting;
@@ -17,11 +18,7 @@ import net.minecraft.network.chat.Component;
 @EventBusSubscriber(modid = MagicKnights.MODID)
 public final class PyroknightPassives {
 
-    private static final int LAST_EMBER_COOLDOWN = 1200;
-    private static final double LAST_EMBER_RADIUS = 4.0;
-    private static final int LAST_EMBER_BURN_SECONDS = 6;
     private static final String LAST_EMBER_KEY = "PyroknightLastEmber";
-    private static final float LAST_EMBER_HP = 1.0f;
 
     private PyroknightPassives() {
     }
@@ -44,21 +41,25 @@ public final class PyroknightPassives {
         }
 
         long now = player.level().getGameTime();
+        int cooldownTicks = Config.COMMON.pyroknight.lastEmberCooldownTicks.get();
         if (now < player.getPersistentData().getLong(LAST_EMBER_KEY)) {
             return;
         }
 
         event.setAmount(0.0f);
-        player.setHealth(LAST_EMBER_HP);
-        player.getPersistentData().putLong(LAST_EMBER_KEY, now + LAST_EMBER_COOLDOWN);
+        float hpFloor = Config.COMMON.pyroknight.lastEmberHpFloor.get().floatValue();
+        player.setHealth(hpFloor);
+        player.getPersistentData().putLong(LAST_EMBER_KEY, now + cooldownTicks);
 
         player.displayClientMessage(
                 Component.translatable("item.magic_knights.pyroknight.last_ember")
                         .withStyle(ChatFormatting.GOLD), true);
 
+        double radius = Config.COMMON.pyroknight.lastEmberRadius.get();
+        int burnTicks = Config.COMMON.pyroknight.lastEmberBurnDurationTicks.get();
         player.level().getEntitiesOfClass(LivingEntity.class,
-                        player.getBoundingBox().inflate(LAST_EMBER_RADIUS),
+                        player.getBoundingBox().inflate(radius),
                         foe -> foe != player && foe.isAlive())
-                .forEach(foe -> foe.setRemainingFireTicks(LAST_EMBER_BURN_SECONDS * 20));
+                .forEach(foe -> foe.setRemainingFireTicks(burnTicks));
     }
 }
